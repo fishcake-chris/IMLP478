@@ -5,6 +5,87 @@ training
 
 ===========================================================
 
+# Git 上傳作業步驟整理
+
+這是一組在 D 槽下 clone 專案並上傳（push）作業的完整流程說明。
+
+## 步驟與指令說明
+
+### 1. Clone 專案到本機
+```bash
+git clone https://github.com/fishcake-chris/IMLP478.git
+```
+- 把 GitHub 上的遠端倉庫（repository）完整複製一份到本地電腦
+- 執行後會在目前所在目錄下產生一個 `IMLP478` 資料夾，裡面包含完整的 git 歷史紀錄
+
+### 2. 切換到 D 槽
+```bash
+cd d:
+```
+- 在 Windows 命令提示字元（cmd）中，切換磁碟機代號要用這種寫法（不是 `cd D:\`）
+- 注意：如果你已經在 D 槽底下操作，這行其實可以省略；通常是先 `d:` 切換磁碟，再 `cd` 切資料夾
+
+### 3. 進入專案資料夾
+```bash
+cd IMLP478
+```
+- 進入剛剛 clone 下來的專案目錄，之後的 git 指令都要在這個資料夾內執行（因為 `.git` 設定檔在這裡）
+
+### 4. 查看分支
+```bash
+git branch
+```
+- 列出本地所有分支（branch），並標示目前所在的分支（前面會有 `*` 符號）
+- 純粹是確認一下自己在哪個分支上，不會做任何變更
+
+### 5. 查看狀態
+```bash
+git status
+```
+- 顯示目前工作目錄的狀態：
+  - 哪些檔案被修改過但還沒加入暫存區（unstaged）
+  - 哪些檔案是新增但 git 還不認識（untracked）
+  - 目前在哪個分支
+
+### 6. 加入暫存區
+```bash
+git add .
+```
+- 把「目前資料夾下所有」有變動或新增的檔案，加入暫存區（staging area）
+- 這是提交前的準備動作，代表「這些檔案我要一起提交」
+
+### 7. 再次確認狀態
+```bash
+git status
+```
+- 再檢查一次，確認剛剛 `git add .` 有沒有成功把檔案加入暫存區（這時檔案應該會顯示為綠色/"Changes to be committed"）
+
+### 8. 提交變更
+```bash
+git commit -m "Upload HW1"
+```
+- 把暫存區的內容正式建立一個「版本快照」（commit），並附上說明文字 `"Upload HW1"`
+- ⚠️ 注意：引號要用一般的直引號 `"..."`，不要用中文彎引號 `“...”`，否則終端機容易報錯
+
+### 9. 推送到遠端
+```bash
+git push
+```
+- 把本地的 commit 上傳到 GitHub 遠端倉庫，這樣網頁上才看得到你的更新
+- 如果是第一次 push 或分支沒有設定追蹤（tracking），可能需要用：
+  ```bash
+  git push -u origin 你的分支名稱
+  ```
+
+## 小提醒
+
+- Clone 指令只需要單一網址：
+  ```bash
+  git clone https://github.com/fishcake-chris/IMLP478.git
+  ```
+
+===========================================================
+
 # jupyter notebook 設定
 
 jupyter_notebook_config.py 在 win10 路徑內容改成 d: 即可,
