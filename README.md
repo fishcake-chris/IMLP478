@@ -136,3 +136,19 @@ c.ServerApp.notebook_dir = 'D:\'
 https://steam.oxxostudio.tw/category/python/basic/format.html
 
 ===========================================================
+
+# 機器學習資源
+
+(Kaggle)
+Kaggle 是全球最大的資料科學與機器學習社群平台，於 2017 年被 Google 收購。它為 AI 研究人員、數據分析師與工程師提供了一個集競賽、數據集、免費算力及學習資源於一體的完整生態系統。
+
+https://www.kaggle.com/
+
+
+
+(coursera 線上教學平台 - 吳恩達 教授)
+
+https://www.coursera.org/
+
+===========================================================
+
